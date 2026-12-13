@@ -1,18 +1,20 @@
 /* ── Theme ─────────────────────────────────────────── */
 :root {
-  --bg: #0b0d17;
+  --bg: #0b0e17;
   --bg2: #10131f;
-  --card: #151a2b;
-  --card2: #1b2136;
-  --line: rgba(255, 255, 255, 0.07);
-  --text: #eef0ff;
-  --muted: #9097b8;
+  --card: #141a2a;
+  --card2: #1d2438;
+  --line: #2a3350;
+  --text: #f2f4ff;
+  --muted: #8d97b8;
   --accent: #7c5cff;
-  --good: #2bd9a0;
-  --bad: #ff5c8a;
-  --warn: #ffc53d;
+  --good: #34d399;
+  --bad: #ff6b6b;
+  --warn: #ffc94a;
+  --info: #22d3ee;
+  --streak: #ff8a3d;
   --bulb: #ffd84d;
-  --radius: 20px;
+  --radius: 24px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -20,10 +22,10 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Lexend", system-ui, sans-serif;
   background:
     radial-gradient(900px 500px at 10% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
-    radial-gradient(700px 500px at 110% 10%, rgba(34, 195, 166, 0.10), transparent 60%),
+    radial-gradient(700px 500px at 110% 10%, rgba(34, 211, 238, 0.10), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
@@ -71,9 +73,9 @@ button { font: inherit; color: inherit; }
 .btn.primary {
   background: linear-gradient(180deg, #8f74ff, var(--accent));
   border-color: transparent;
-  box-shadow: 0 4px 0 #4b33b8, 0 8px 24px rgba(124, 92, 255, 0.35);
+  box-shadow: 0 4px 0 #4a32b8, 0 8px 24px rgba(124, 92, 255, 0.35);
 }
-.btn.primary:active:not(:disabled) { box-shadow: 0 2px 0 #4b33b8; }
+.btn.primary:active:not(:disabled) { box-shadow: 0 2px 0 #4a32b8; }
 .btn.big { padding: 14px 28px; font-size: 1.1rem; border-radius: 16px; }
 .btn.ghost { background: transparent; }
 .btn.danger { background: rgba(255, 92, 138, 0.15); border-color: rgba(255, 92, 138, 0.4); color: #ffb3c8; }
@@ -102,7 +104,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--line); font-size: 0.95rem; color: var(--text); text-decoration: none;
 }
-.chip.fire { border-color: rgba(255, 140, 50, 0.5); box-shadow: 0 0 14px rgba(255, 140, 50, 0.25); }
+.chip.fire { border-color: var(--streak); box-shadow: 0 0 14px rgba(255, 138, 61, 0.3); }
 .chip.level { padding: 3px; }
 .ring {
   --pct: 0;
@@ -128,7 +130,7 @@ button { font: inherit; color: inherit; }
 .hero-text { flex: 1; min-width: 220px; }
 .hero-text p { margin-bottom: 10px; }
 .xpbar { height: 12px; background: var(--card2); border-radius: 999px; overflow: hidden; }
-.xpbar div { height: 100%; background: linear-gradient(90deg, var(--accent), #b79cff); border-radius: inherit; transition: width 0.6s; }
+.xpbar div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--info)); border-radius: inherit; transition: width 0.6s; }
 .up-next { margin: 14px 4px 0; }
 .chapters { display: grid; gap: 18px; margin-top: 22px; }
 .chapter { border-top: 3px solid var(--accent); }
@@ -170,7 +172,7 @@ button { font: inherit; color: inherit; }
 .progress { flex: 1; height: 14px; background: var(--card2); border-radius: 999px; overflow: hidden; }
 .progress-fill {
   height: 100%; width: 0; border-radius: inherit; transition: width 0.4s;
-  background: linear-gradient(90deg, var(--accent), var(--good));
+  background: linear-gradient(90deg, var(--accent), var(--info));
 }
 .combo { font-weight: 900; color: var(--warn); white-space: nowrap; animation: pop-in 0.3s; }
 .stage.enter > * { animation: slide-in 0.35s ease-out; }

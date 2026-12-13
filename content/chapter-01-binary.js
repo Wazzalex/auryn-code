@@ -19,7 +19,7 @@ export default {
       exercises: [
         {
           type: "lesson",
-          title: "Hi Auryn! I'm Bit 🤖",
+          title: "Hi Auryn! I'm Bit",
           text: `Computers are full of tiny <b>switches</b>. Billions of them!<br><br>
                  A switch can only be <b>OFF</b> or <b>ON</b>. Nothing else.`,
           bits: "01", showLabels: false,
