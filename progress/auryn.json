@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "learner": "Auryn",
+  "createdAt": "2026-12-13T19:05:26.470Z",
+  "updatedAt": "2026-12-14T08:36:00.211Z",
+  "xp": 772,
+  "combo": 17,
+  "bestCombo": 21,
+  "streak": {
+    "current": 1,
+    "best": 1,
+    "lastDay": "2026-12-14"
+  },
+  "lessons": {
+    "binary-1": {
+      "completed": true,
+      "bestStars": 3,
+      "plays": 1,
+      "stars": 3,
+      "mistakes": 0,
+      "lastPlayedAt": "2026-12-14T07:52:56.470Z",
+      "firstCompletedAt": "2026-12-14T07:52:56.470Z"
+    },
+    "binary-2": {
+      "completed": true,
+      "bestStars": 3,
+      "plays": 2,
+      "stars": 2,
+      "mistakes": 1,
+      "lastPlayedAt": "2026-12-14T08:13:14.351Z",
+      "firstCompletedAt": "2026-12-14T08:05:28.794Z"
+    },
+    "binary-3": {
+      "completed": true,
+      "bestStars": 3,
+      "plays": 1,
+      "stars": 3,
+      "mistakes": 0,
+      "lastPlayedAt": "2026-12-14T08:16:27.966Z",
+      "firstCompletedAt": "2026-12-14T08:16:27.966Z"
+    },
+    "binary-4": {
+      "completed": true,
+      "bestStars": 3,
+      "plays": 1,
+      "stars": 3,
+      "mistakes": 0,
+      "lastPlayedAt": "2026-12-14T08:28:53.846Z",
+      "firstCompletedAt": "2026-12-14T08:28:53.846Z"
+    },
+    "binary-5": {
+      "completed": true,
+      "bestStars": 3,
+      "plays": 1,
+      "stars": 3,
+      "mistakes": 0,
+      "lastPlayedAt": "2026-12-14T08:36:00.210Z",
+      "firstCompletedAt": "2026-12-14T08:36:00.210Z"
+    }
+  },
+  "badges": {
+    "first-bit": "2026-12-14T07:44:50.698Z",
+    "movie-time": "2026-12-14T07:52:56.464Z",
+    "perfect": "2026-12-14T07:52:56.470Z",
+    "switched-on": "2026-12-14T07:52:56.470Z",
+    "combo-10": "2026-12-14T07:56:06.894Z",
+    "counter": "2026-12-14T08:05:28.794Z",
+    "level-5": "2026-12-14T08:13:52.100Z",
+    "curious": "2026-12-14T08:14:33.918Z",
+    "byte-master": "2026-12-14T08:16:27.966Z",
+    "detective": "2026-12-14T08:28:53.846Z",
+    "binary-champion": "2026-12-14T08:36:00.211Z"
+  },
+  "games": {
+    "binary-blitz": {
+      "best": 6,
+      "plays": 1
+    }
+  },
+  "counters": {
+    "funfacts": 8,
+    "videos": 3,
+    "answers": 62,
+    "correct": 59
+  },
+  "sessions": [
+    {
+      "date": "2026-12-14T07:52:56.470Z",
+      "chapter": "binary",
+      "lesson": "binary-1",
+      "title": "On and Off",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 95,
+      "durationSec": 530,
+      "firstTime": true
+    },
+    {
+      "date": "2026-12-14T08:05:28.794Z",
+      "chapter": "binary",
+      "lesson": "binary-2",
+      "title": "Counting with Bits",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 125,
+      "durationSec": 743,
+      "firstTime": true
+    },
+    {
+      "date": "2026-12-14T08:13:14.351Z",
+      "chapter": "binary",
+      "lesson": "binary-2",
+      "title": "Counting with Bits",
+      "stars": 2,
+      "mistakes": 1,
+      "xp": 105,
+      "durationSec": 86,
+      "firstTime": false
+    },
+    {
+      "date": "2026-12-14T08:16:27.966Z",
+      "chapter": "binary",
+      "lesson": "binary-3",
+      "title": "Bytes",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 125,
+      "durationSec": 192,
+      "firstTime": true
+    },
+    {
+      "date": "2026-12-14T08:28:53.846Z",
+      "chapter": "binary",
+      "lesson": "binary-4",
+      "title": "Binary Detective",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 125,
+      "durationSec": 170,
+      "firstTime": true
+    },
+    {
+      "date": "2026-12-14T08:36:00.210Z",
+      "chapter": "binary",
+      "lesson": "binary-5",
+      "title": "Binary Boss",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 85,
+      "durationSec": 415,
+      "firstTime": true
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-14T07:44:50.697Z",
+      "lesson": "binary-1",
+      "ex": 1,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "Only ON or OFF"
+      }
+    },
+    {
+      "t": "2026-12-14T07:45:59.546Z",
+      "lesson": "binary-1",
+      "ex": 3,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "1"
+      }
+    },
+    {
+      "t": "2026-12-14T07:46:10.629Z",
+      "lesson": "binary-1",
+      "ex": 4,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "1"
+      }
+    },
+    {
+      "t": "2026-12-14T07:46:47.795Z",
+      "lesson": "binary-1",
+      "ex": 6,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "0"
+      }
+    },
+    {
+      "t": "2026-12-14T07:47:14.645Z",
+      "lesson": "binary-1",
+      "ex": 7,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 3
+      }
+    },
+    {
+      "t": "2026-12-14T07:47:33.262Z",
+      "lesson": "binary-1",
+      "ex": 8,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "Because their switches are only ON or OFF"
+      }
+    },
+    {
+      "t": "2026-12-14T07:54:04.978Z",
+      "lesson": "binary-2",
+      "ex": 1,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "16"
+      }
+    },
+    {
+      "t": "2026-12-14T07:55:04.460Z",
+      "lesson": "binary-2",
+      "ex": 3,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 3
+      }
+    },
+    {
+      "t": "2026-12-14T07:55:26.210Z",
+      "lesson": "binary-2",
+      "ex": 4,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 6
+      }
+    },
+    {
+      "t": "2026-12-14T07:56:06.894Z",
+      "lesson": "binary-2",
+      "ex": 5,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "0100"
+      }
+    },
+    {
+      "t": "2026-12-14T07:56:46.343Z",
+      "lesson": "binary-2",
+      "ex": 6,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "0111"
+      }
+    },
+    {
+      "t": "2026-12-14T08:03:48.410Z",
+      "lesson": "binary-2",
+      "ex": 8,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 8
+      }
+    },
+    {
+      "t": "2026-12-14T08:04:02.776Z",
+      "lesson": "binary-2",
+      "ex": 9,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "1010"
+      }
+    },
+    {
+      "t": "2026-12-14T08:05:08.559Z",
+      "lesson": "binary-2",
+      "ex": 11,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 15
+      }
+    },
+    {
+      "t": "2026-12-14T08:05:27.293Z",
+      "lesson": "binary-2",
+      "ex": 12,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "15"
+      }
+    },
+    {
+      "t": "2026-12-14T08:06:42.259Z",
+      "lesson": "binary-3",
+      "ex": 1,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "128"
+      }
+    },
+    {
+      "t": "2026-12-14T08:07:11.256Z",
+      "lesson": "binary-3",
+      "ex": 3,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "8"
+      }
+    },
+    {
+      "t": "2026-12-14T08:07:29.087Z",
+      "lesson": "binary-3",
+      "ex": 4,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 17
+      }
+    },
+    {
+      "t": "2026-12-14T08:07:43.752Z",
+      "lesson": "binary-3",
+      "ex": 5,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "00010100"
+      }
+    },
+    {
+      "t": "2026-12-14T08:08:01.335Z",
+      "lesson": "binary-3",
+      "ex": 6,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 128
+      }
+    },
+    {
+      "t": "2026-12-14T08:08:35.235Z",
+      "lesson": "binary-3",
+      "ex": 8,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "00100001"
+      }
+    },
+    {
+      "t": "2026-12-14T08:10:26.734Z",
+      "lesson": "binary-3",
+      "ex": 9,
+      "type": "number",
+      "correct": false,
+      "tries": 2,
+      "xp": 0,
+      "detail": {
+        "typed": 256
+      }
+    },
+    {
+      "t": "2026-12-14T08:11:26.484Z",
+      "lesson": "binary-3",
+      "ex": 10,
+      "type": "choice",
+      "correct": false,
+      "tries": 2,
+      "xp": 0,
+      "detail": {
+        "picked": "128"
+      }
+    },
+    {
+      "t": "2026-12-14T08:11:57.001Z",
+      "lesson": "binary-2",
+      "ex": 1,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "16"
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:11.300Z",
+      "lesson": "binary-2",
+      "ex": 3,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 3
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:22.283Z",
+      "lesson": "binary-2",
+      "ex": 4,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 6
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:28.584Z",
+      "lesson": "binary-2",
+      "ex": 5,
+      "type": "bits",
+      "correct": true,
+      "tries": 2,
+      "xp": 5,
+      "detail": {
+        "made": "0100"
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:33.917Z",
+      "lesson": "binary-2",
+      "ex": 6,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "0111"
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:38.862Z",
+      "lesson": "binary-2",
+      "ex": 8,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 8
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:44.617Z",
+      "lesson": "binary-2",
+      "ex": 9,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "1010"
+      }
+    },
+    {
+      "t": "2026-12-14T08:12:58.522Z",
+      "lesson": "binary-2",
+      "ex": 11,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 15
+      }
+    },
+    {
+      "t": "2026-12-14T08:13:08.517Z",
+      "lesson": "binary-2",
+      "ex": 12,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "15"
+      }
+    },
+    {
+      "t": "2026-12-14T08:13:39.600Z",
+      "lesson": "binary-3",
+      "ex": 1,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "128"
+      }
+    },
+    {
+      "t": "2026-12-14T08:13:52.100Z",
+      "lesson": "binary-3",
+      "ex": 3,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "8"
+      }
+    },
+    {
+      "t": "2026-12-14T08:13:58.964Z",
+      "lesson": "binary-3",
+      "ex": 4,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 17
+      }
+    },
+    {
+      "t": "2026-12-14T08:14:10.133Z",
+      "lesson": "binary-3",
+      "ex": 5,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "00010100"
+      }
+    },
+    {
+      "t": "2026-12-14T08:14:32.546Z",
+      "lesson": "binary-3",
+      "ex": 6,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 128
+      }
+    },
+    {
+      "t": "2026-12-14T08:14:51.300Z",
+      "lesson": "binary-3",
+      "ex": 8,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "00100001"
+      }
+    },
+    {
+      "t": "2026-12-14T08:15:28.249Z",
+      "lesson": "binary-3",
+      "ex": 9,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 255
+      }
+    },
+    {
+      "t": "2026-12-14T08:15:41.450Z",
+      "lesson": "binary-3",
+      "ex": 10,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "255"
+      }
+    },
+    {
+      "t": "2026-12-14T08:16:26.082Z",
+      "lesson": "binary-3",
+      "ex": 12,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "01100100"
+      }
+    },
+    {
+      "t": "2026-12-14T08:17:27.855Z",
+      "lesson": "binary-4",
+      "ex": 1,
+      "type": "number",
+      "correct": false,
+      "tries": 2,
+      "xp": 0,
+      "detail": {
+        "typed": 81
+      }
+    },
+    {
+      "t": "2026-12-14T08:18:13.199Z",
+      "lesson": "binary-4",
+      "ex": 2,
+      "type": "choice",
+      "correct": true,
+      "tries": 2,
+      "xp": 5,
+      "detail": {
+        "picked": "odd (1, 3, 5, 7…)"
+      }
+    },
+    {
+      "t": "2026-12-14T08:19:31.633Z",
+      "lesson": "binary-4",
+      "ex": 3,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "even"
+      }
+    },
+    {
+      "t": "2026-12-14T08:22:12.498Z",
+      "lesson": "binary-4",
+      "ex": 4,
+      "type": "bits",
+      "correct": true,
+      "tries": 2,
+      "xp": 5,
+      "detail": {
+        "made": "01101"
+      }
+    },
+    {
+      "t": "2026-12-14T08:23:18.597Z",
+      "lesson": "binary-4",
+      "ex": 6,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "10"
+      }
+    },
+    {
+      "t": "2026-12-14T08:23:34.547Z",
+      "lesson": "binary-4",
+      "ex": 7,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 18
+      }
+    },
+    {
+      "t": "2026-12-14T08:26:23.597Z",
+      "lesson": "binary-4",
+      "ex": 1,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 5
+      }
+    },
+    {
+      "t": "2026-12-14T08:26:36.179Z",
+      "lesson": "binary-4",
+      "ex": 2,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "odd (1, 3, 5, 7…)"
+      }
+    },
+    {
+      "t": "2026-12-14T08:26:44.063Z",
+      "lesson": "binary-4",
+      "ex": 3,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "even"
+      }
+    },
+    {
+      "t": "2026-12-14T08:26:57.363Z",
+      "lesson": "binary-4",
+      "ex": 4,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "01101"
+      }
+    },
+    {
+      "t": "2026-12-14T08:27:17.296Z",
+      "lesson": "binary-4",
+      "ex": 6,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "10"
+      }
+    },
+    {
+      "t": "2026-12-14T08:27:45.729Z",
+      "lesson": "binary-4",
+      "ex": 7,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 18
+      }
+    },
+    {
+      "t": "2026-12-14T08:28:05.796Z",
+      "lesson": "binary-4",
+      "ex": 9,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "1001"
+      }
+    },
+    {
+      "t": "2026-12-14T08:28:30.046Z",
+      "lesson": "binary-4",
+      "ex": 10,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "101010"
+      }
+    },
+    {
+      "t": "2026-12-14T08:28:50.263Z",
+      "lesson": "binary-4",
+      "ex": 11,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 25
+      }
+    },
+    {
+      "t": "2026-12-14T08:32:54.018Z",
+      "lesson": "binary-5",
+      "ex": 1,
+      "type": "game",
+      "correct": true,
+      "tries": 1,
+      "xp": 12,
+      "detail": {
+        "game": "binary-blitz",
+        "score": 6
+      }
+    },
+    {
+      "t": "2026-12-14T08:33:22.295Z",
+      "lesson": "binary-5",
+      "ex": 2,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "0s and 1s"
+      }
+    },
+    {
+      "t": "2026-12-14T08:33:41.429Z",
+      "lesson": "binary-5",
+      "ex": 3,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 22
+      }
+    },
+    {
+      "t": "2026-12-14T08:34:23.312Z",
+      "lesson": "binary-5",
+      "ex": 4,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "01001101"
+      }
+    },
+    {
+      "t": "2026-12-14T08:35:14.577Z",
+      "lesson": "binary-5",
+      "ex": 5,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "8"
+      }
+    },
+    {
+      "t": "2026-12-14T08:35:26.344Z",
+      "lesson": "binary-5",
+      "ex": 6,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 7
+      }
+    }
+  ]
+}
