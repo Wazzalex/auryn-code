@@ -76,7 +76,7 @@ export async function syncOnStart() {
     replaceProgress(remote);
     return "loaded";
   }
-  return "kept";
+  return remote.updatedAt === local.updatedAt ? "same" : "kept";
 }
 
 function buildSummary(p) {
