@@ -683,7 +683,11 @@ route();
 // Pick up the history saved on GitHub (for example from another device),
 // unless this device has progress that was not saved yet: then save it.
 (GH.hasUnsaved() && GH.hasToken() ? GH.flushUnsaved() : GH.syncOnStart()
-  .then((r) => { if (r === "loaded") { toast("✓ Progress loaded from GitHub"); renderTopbar(); if (document.body.dataset.page !== "lesson") route(); } }))
+  .then((r) => {
+    if (r === "loaded") { toast("✓ Progress loaded from GitHub"); renderTopbar(); if (document.body.dataset.page !== "lesson") route(); }
+    // A token is set but nothing is on GitHub yet (or this device is newer): save now.
+    if ((r === "none" || r === "kept") && GH.hasToken()) { GH.markUnsaved(); return GH.flushUnsaved("Auto-save: " + CONFIG.learnerName + "'s progress"); }
+  }))
   .catch((e) => console.info("GitHub history not loaded:", e.message));
 
 // Save right away when the tab is hidden or closed.
