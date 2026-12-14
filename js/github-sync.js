@@ -149,16 +149,45 @@ export async function pushProgress(message = "Update Auryn's progress") {
   return commit;
 }
 
-// Push without throwing (used automatically after each lesson).
+// ── Automatic saving
+// After each answer the history is marked "unsaved". It is pushed 20 seconds after
+// the last answer, right away at the end of a lesson, when the tab is hidden,
+// and on the next visit if a save failed (no internet, etc.).
+const DIRTY_KEY = "auryn-code-unsaved";
+const AUTO_DELAY_MS = 20000;
+let autoTimer = null;
+let pushing = null;
+
+export const hasUnsaved = () => localStorage.getItem(DIRTY_KEY) === "1";
+
+export function markUnsaved() {
+  localStorage.setItem(DIRTY_KEY, "1");
+  if (!hasToken()) return;
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => tryPush("Auto-save: " + getProgress().learner + "'s progress"), AUTO_DELAY_MS);
+}
+
+export function flushUnsaved(message) {
+  if (!hasToken() || !hasUnsaved()) return Promise.resolve({ ok: true, skipped: true });
+  return tryPush(message || "Auto-save: " + getProgress().learner + "'s progress");
+}
+
+// Push without throwing. Only one push runs at a time.
 export async function tryPush(message) {
   if (!hasToken()) return { ok: false, skipped: true };
+  clearTimeout(autoTimer);
+  if (pushing) await pushing.catch(() => {});
   try {
-    await pushProgress(message);
+    pushing = pushProgress(message);
+    await pushing;
+    localStorage.removeItem(DIRTY_KEY);
     return { ok: true };
   } catch (e) {
     console.warn("GitHub save failed", e);
     setStatus({ lastError: `${new Date().toLocaleString()}: ${e.message}` });
     return { ok: false, error: e.message };
+  } finally {
+    pushing = null;
   }
 }
 

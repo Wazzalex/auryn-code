@@ -191,6 +191,7 @@ function renderLesson(lessonId) {
       chapterId: chapter.id, lessonId: lesson.id, lessonTitle: lesson.title,
       mistakes: run.mistakes, earnedXp: run.xp, startedAt: run.startedAt,
     });
+    GH.markUnsaved();
     renderResults({ chapter, lesson, summary });
   }
 
@@ -208,6 +209,7 @@ function renderLesson(lessonId) {
     }
     if (!ok) run.mistakes += 1;
     const res = S.recordAnswer({ lessonId: lesson.id, index: run.index, type: ex.type, correct: ok, tries, xp, detail });
+    GH.markUnsaved();
     run.xp += xp;
     renderTopbar();
     updateTop();
@@ -429,6 +431,7 @@ const RENDERERS = {
         </div>`;
       if (score > 0) confetti(60);
       const res = S.recordAnswer({ lessonId: lesson.id, index: run.index, type: "game", correct: true, tries: 1, xp, detail: { game: ex.game, score } });
+      GH.markUnsaved();
       renderTopbar();
       showFeedback("good", score >= 10 ? "Lightning fast! ⚡" : "Well played!", "Every number you made was binary practice.", xp);
       announceBadges([...r.newBadges, ...res.newBadges]);
@@ -572,13 +575,16 @@ function renderParent() {
           <button class="btn primary" data-save-token>Save token</button>
           ${GH.hasToken() ? `<button class="btn ghost" data-clear-token>Remove</button>` : ""}
         </div>
-        <p class="tiny" data-token-msg>${GH.hasToken() ? "✓ A token is saved on this device." : "No token yet: history is saved on this device only."}</p>
+        <p class="tiny" data-token-msg>${GH.hasToken()
+          ? "✓ Automatic saving is ON on this device: after each lesson, 20 seconds after the last answer, and when the site is closed."
+          : "No token yet: history is saved on this device only."}</p>
         <div class="row">
           <button class="btn" data-push ${GH.hasToken() ? "" : "disabled"}>Save to GitHub now</button>
           <button class="btn ghost" data-pull>Load from GitHub</button>
         </div>
         <p class="tiny muted" data-sync-msg>
           ${status.lastPushAt ? `Last save: ${new Date(status.lastPushAt).toLocaleString("en-GB")}.` : ""}
+          ${GH.hasToken() && GH.hasUnsaved() ? "Some progress is waiting to be saved." : ""}
           ${status.lastError ? `<br>Last error: ${esc(status.lastError)}` : ""}
         </p>
         <p class="tiny"><a href="${GH.historyUrl}" target="_blank" rel="noopener">Open the readable summary on GitHub</a></p>
@@ -609,8 +615,11 @@ function renderParent() {
     tokenMsg.textContent = "Checking the token…";
     try {
       await GH.testToken();
-      tokenMsg.textContent = "✓ Token works! History will be saved to GitHub after each lesson.";
-      setTimeout(renderParent, 1200);
+      tokenMsg.textContent = "✓ Token works! Saving the history now…";
+      GH.markUnsaved();
+      const r = await GH.flushUnsaved(`Connect GitHub saving for ${CONFIG.learnerName}`);
+      tokenMsg.textContent = r.ok ? "✓ Token works and the history is saved on GitHub." : `Token works, but the first save failed: ${r.error}`;
+      setTimeout(renderParent, 2000);
     } catch (e) {
       GH.clearToken();
       tokenMsg.textContent = `✗ This token did not work: ${e.message}`;
@@ -671,7 +680,13 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 
-// Pick up the history saved on GitHub (for example from another device).
-GH.syncOnStart()
-  .then((r) => { if (r === "loaded") { toast("✓ Progress loaded from GitHub"); renderTopbar(); if (document.body.dataset.page !== "lesson") route(); } })
+// Pick up the history saved on GitHub (for example from another device),
+// unless this device has progress that was not saved yet: then save it.
+(GH.hasUnsaved() && GH.hasToken() ? GH.flushUnsaved() : GH.syncOnStart()
+  .then((r) => { if (r === "loaded") { toast("✓ Progress loaded from GitHub"); renderTopbar(); if (document.body.dataset.page !== "lesson") route(); } }))
   .catch((e) => console.info("GitHub history not loaded:", e.message));
+
+// Save right away when the tab is hidden or closed.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") GH.flushUnsaved();
+});

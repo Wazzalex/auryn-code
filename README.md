@@ -34,7 +34,7 @@ Progress is always kept in the browser (localStorage). To also save it in this r
    *Only select repositories* → `auryn-code`, permission **Contents: Read and write**.
 2. On the site, open ⚙️ (For grown-ups) and paste it.
 
-After each lesson the site commits `progress/auryn.json` (full history) and `progress/SUMMARY.md`
+Saving is automatic: after each lesson, 20 seconds after the last answer, when the tab is closed, and on the next visit if a save failed. Each save commits `progress/auryn.json` (full history) and `progress/SUMMARY.md`
 (readable summary) in one commit. The token stays in that browser only; it is never in the code or the history.
 When the site opens on another device, it loads the newest history from GitHub automatically (no token needed to read).
 
