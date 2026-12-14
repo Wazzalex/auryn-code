@@ -118,35 +118,40 @@ function buildSummary(p) {
   return lines.join("\n");
 }
 
-// Writes progress/auryn.json and progress/SUMMARY.md in ONE commit.
+const toBase64 = (text) => {
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+
+// Writes one file with the Contents API (works with a fine-grained token that has Contents: Read and write).
+async function putFile(path, content, message) {
+  const url = `/repos/${owner}/${repo}/contents/${path}`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let sha;
+    try { sha = (await gh(`${url}?ref=${branch}&t=${Date.now()}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
+    try {
+      return await gh(url, {
+        method: "PUT",
+        body: JSON.stringify({ message, content: toBase64(content), branch, ...(sha ? { sha } : {}) }),
+      });
+    } catch (e) {
+      // 409/422: the file changed in between (another save). Read it again and retry.
+      if ((e.status === 409 || e.status === 422) && attempt < 2) continue;
+      throw e;
+    }
+  }
+}
+
+// Writes progress/auryn.json (full history) and progress/SUMMARY.md (readable summary).
 export async function pushProgress(message = "Update Auryn's progress") {
   if (!hasToken()) throw new Error("No GitHub token set (see the Parent panel).");
   const p = getProgress();
-  const base = `/repos/${owner}/${repo}`;
-  const ref = await gh(`${base}/git/ref/heads/${branch}`);
-  const parentSha = ref.object.sha;
-  const parent = await gh(`${base}/git/commits/${parentSha}`);
-  const files = [
-    { path: historyPath, content: JSON.stringify(p, null, 2) + "\n" },
-    { path: summaryPath, content: buildSummary(p) },
-  ];
-  const tree = await gh(`${base}/git/trees`, {
-    method: "POST",
-    body: JSON.stringify({
-      base_tree: parent.tree.sha,
-      tree: files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })),
-    }),
-  });
-  const commit = await gh(`${base}/git/commits`, {
-    method: "POST",
-    body: JSON.stringify({ message, tree: tree.sha, parents: [parentSha] }),
-  });
-  await gh(`${base}/git/refs/heads/${branch}`, {
-    method: "PATCH",
-    body: JSON.stringify({ sha: commit.sha }),
-  });
-  setStatus({ lastPushAt: new Date().toISOString(), lastError: null, lastCommit: commit.sha });
-  return commit;
+  const res = await putFile(historyPath, JSON.stringify(p, null, 2) + "\n", message);
+  await putFile(summaryPath, buildSummary(p), `${message} (summary)`);
+  setStatus({ lastPushAt: new Date().toISOString(), lastError: null, lastCommit: res?.commit?.sha });
+  return res?.commit;
 }
 
 // ── Automatic saving
