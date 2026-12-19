@@ -1,10 +1,10 @@
 # Auryn's coding journey
 
-_Updated automatically by the site on 19/12/2026, 15:33:08._
+_Updated automatically by the site on 19/12/2026, 15:34:18._
 
-- **Level 12** (Code Wizard), **1157 XP**
+- **Level 13** (Code Wizard), **1202 XP**
 - Day streak: 1 (best 1)
-- Answers: 89 right out of 92
+- Answers: 92 right out of 95
 - Best combo: 31
 
 ## Lessons
@@ -14,7 +14,7 @@ _Updated automatically by the site on 19/12/2026, 15:33:08._
 | 1. Binary | On and Off | ✅ | ⭐⭐⭐ | 2 |
 | 1. Binary | Counting with Bits | ✅ | ⭐⭐⭐ | 3 |
 | 1. Binary | Bytes | ✅ | ⭐⭐⭐ | 2 |
-| 1. Binary | Binary Detective | ✅ | ⭐⭐⭐ | 1 |
+| 1. Binary | Binary Detective | ✅ | ⭐⭐⭐ | 2 |
 | 1. Binary | Binary Boss | ✅ | ⭐⭐⭐ | 1 |
 
 ## Badges
@@ -35,6 +35,7 @@ _Updated automatically by the site on 19/12/2026, 15:33:08._
 
 | Date | Lesson | Stars | Mistakes | XP | Time |
 |---|---|---|---|---|---|
+| 2026-12-19 14:34 | Binary Detective | ⭐⭐ | 1 | +105 | 3 min |
 | 2026-12-19 14:30 | Bytes | ⭐⭐⭐ | 0 | +125 | 5 min |
 | 2026-12-19 14:24 | Counting with Bits | ⭐⭐ | 1 | +105 | 10 min |
 | 2026-12-19 14:13 | On and Off | ⭐⭐⭐ | 0 | +95 | 7 min |
@@ -49,6 +50,7 @@ _Updated automatically by the site on 19/12/2026, 15:33:08._
 
 | Date | Lesson | Exercise | Tries |
 |---|---|---|---|
+| 2026-12-19 | binary-4 | #10 (choice) | 2 |
 | 2026-12-19 | binary-2 | #13 (choice) | 2 |
 | 2026-12-14 | binary-4 | #5 (bits) | 2 |
 | 2026-12-14 | binary-4 | #3 (choice) | 2 |
