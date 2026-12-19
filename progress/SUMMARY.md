@@ -1,11 +1,11 @@
 # Auryn's coding journey
 
-_Updated automatically by the site on 19/12/2026, 15:15:16._
+_Updated automatically by the site on 19/12/2026, 15:16:22._
 
-- **Level 9** (Program Pro), **877 XP**
+- **Level 10** (Code Wizard), **917 XP**
 - Day streak: 1 (best 1)
-- Answers: 66 right out of 69
-- Best combo: 24
+- Answers: 70 right out of 73
+- Best combo: 28
 
 ## Lessons
 
