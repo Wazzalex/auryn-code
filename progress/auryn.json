@@ -2,9 +2,9 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:27:43.197Z",
-  "xp": 1022,
-  "combo": 5,
+  "updatedAt": "2026-12-19T14:28:18.630Z",
+  "xp": 1032,
+  "combo": 6,
   "bestCombo": 31,
   "streak": {
     "current": 1,
@@ -80,8 +80,8 @@
   "counters": {
     "funfacts": 11,
     "videos": 5,
-    "answers": 82,
-    "correct": 79
+    "answers": 83,
+    "correct": 80
   },
   "sessions": [
     {
@@ -1157,6 +1157,18 @@
       "xp": 10,
       "detail": {
         "typed": 128
+      }
+    },
+    {
+      "t": "2026-12-19T14:28:18.630Z",
+      "lesson": "binary-3",
+      "ex": 8,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "00100001"
       }
     }
   ]
