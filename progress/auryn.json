@@ -2,10 +2,10 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:22:49.634Z",
-  "xp": 937,
-  "combo": 30,
-  "bestCombo": 30,
+  "updatedAt": "2026-12-19T14:24:00.334Z",
+  "xp": 972,
+  "combo": 0,
+  "bestCombo": 31,
   "streak": {
     "current": 1,
     "best": 1,
@@ -24,10 +24,10 @@
     "binary-2": {
       "completed": true,
       "bestStars": 3,
-      "plays": 2,
+      "plays": 3,
       "stars": 2,
       "mistakes": 1,
-      "lastPlayedAt": "2026-12-14T08:13:14.351Z",
+      "lastPlayedAt": "2026-12-19T14:24:00.334Z",
       "firstCompletedAt": "2026-12-14T08:05:28.794Z"
     },
     "binary-3": {
@@ -80,8 +80,8 @@
   "counters": {
     "funfacts": 10,
     "videos": 5,
-    "answers": 75,
-    "correct": 72
+    "answers": 77,
+    "correct": 74
   },
   "sessions": [
     {
@@ -159,6 +159,17 @@
       "mistakes": 0,
       "xp": 95,
       "durationSec": 432,
+      "firstTime": false
+    },
+    {
+      "date": "2026-12-19T14:24:00.334Z",
+      "chapter": "binary",
+      "lesson": "binary-2",
+      "title": "Counting with Bits",
+      "stars": 2,
+      "mistakes": 1,
+      "xp": 105,
+      "durationSec": 572,
       "firstTime": false
     }
   ],
@@ -1062,6 +1073,30 @@
       "xp": 10,
       "detail": {
         "made": "1010"
+      }
+    },
+    {
+      "t": "2026-12-19T14:23:39.332Z",
+      "lesson": "binary-2",
+      "ex": 11,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 15
+      }
+    },
+    {
+      "t": "2026-12-19T14:23:59.132Z",
+      "lesson": "binary-2",
+      "ex": 12,
+      "type": "choice",
+      "correct": true,
+      "tries": 2,
+      "xp": 5,
+      "detail": {
+        "picked": "15"
       }
     }
   ]
