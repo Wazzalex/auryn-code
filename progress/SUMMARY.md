@@ -1,8 +1,8 @@
 # Auryn's coding journey
 
-_Updated automatically by the site on 19/12/2026, 15:08:29._
+_Updated automatically by the site on 19/12/2026, 15:13:38._
 
-- **Level 9** (Program Pro), **832 XP**
+- **Level 9** (Program Pro), **867 XP**
 - Day streak: 1 (best 1)
 - Answers: 65 right out of 68
 - Best combo: 23
@@ -11,7 +11,7 @@ _Updated automatically by the site on 19/12/2026, 15:08:29._
 
 | Chapter | Lesson | Done | Best stars | Plays |
 |---|---|---|---|---|
-| 1. Binary | On and Off | ✅ | ⭐⭐⭐ | 1 |
+| 1. Binary | On and Off | ✅ | ⭐⭐⭐ | 2 |
 | 1. Binary | Counting with Bits | ✅ | ⭐⭐⭐ | 2 |
 | 1. Binary | Bytes | ✅ | ⭐⭐⭐ | 1 |
 | 1. Binary | Binary Detective | ✅ | ⭐⭐⭐ | 1 |
@@ -35,6 +35,7 @@ _Updated automatically by the site on 19/12/2026, 15:08:29._
 
 | Date | Lesson | Stars | Mistakes | XP | Time |
 |---|---|---|---|---|---|
+| 2026-12-19 14:13 | On and Off | ⭐⭐⭐ | 0 | +95 | 7 min |
 | 2026-12-14 08:36 | Binary Boss | ⭐⭐⭐ | 0 | +85 | 7 min |
 | 2026-12-14 08:28 | Binary Detective | ⭐⭐⭐ | 0 | +125 | 3 min |
 | 2026-12-14 08:16 | Bytes | ⭐⭐⭐ | 0 | +125 | 3 min |
