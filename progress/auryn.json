@@ -2,9 +2,9 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:29:57.598Z",
-  "xp": 1052,
-  "combo": 8,
+  "updatedAt": "2026-12-19T14:30:37.796Z",
+  "xp": 1097,
+  "combo": 9,
   "bestCombo": 31,
   "streak": {
     "current": 1,
@@ -33,10 +33,10 @@
     "binary-3": {
       "completed": true,
       "bestStars": 3,
-      "plays": 1,
+      "plays": 2,
       "stars": 3,
       "mistakes": 0,
-      "lastPlayedAt": "2026-12-14T08:16:27.966Z",
+      "lastPlayedAt": "2026-12-19T14:30:37.796Z",
       "firstCompletedAt": "2026-12-14T08:16:27.966Z"
     },
     "binary-4": {
@@ -80,8 +80,8 @@
   "counters": {
     "funfacts": 12,
     "videos": 5,
-    "answers": 85,
-    "correct": 82
+    "answers": 86,
+    "correct": 83
   },
   "sessions": [
     {
@@ -170,6 +170,17 @@
       "mistakes": 1,
       "xp": 105,
       "durationSec": 572,
+      "firstTime": false
+    },
+    {
+      "date": "2026-12-19T14:30:37.796Z",
+      "chapter": "binary",
+      "lesson": "binary-3",
+      "title": "Bytes",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 125,
+      "durationSec": 321,
       "firstTime": false
     }
   ],
@@ -1193,6 +1204,18 @@
       "xp": 10,
       "detail": {
         "picked": "255"
+      }
+    },
+    {
+      "t": "2026-12-19T14:30:36.379Z",
+      "lesson": "binary-3",
+      "ex": 12,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "01100100"
       }
     }
   ]
