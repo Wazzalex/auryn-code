@@ -2,9 +2,9 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:33:08.380Z",
-  "xp": 1157,
-  "combo": 15,
+  "updatedAt": "2026-12-19T14:34:18.978Z",
+  "xp": 1202,
+  "combo": 2,
   "bestCombo": 31,
   "streak": {
     "current": 1,
@@ -42,10 +42,10 @@
     "binary-4": {
       "completed": true,
       "bestStars": 3,
-      "plays": 1,
-      "stars": 3,
-      "mistakes": 0,
-      "lastPlayedAt": "2026-12-14T08:28:53.846Z",
+      "plays": 2,
+      "stars": 2,
+      "mistakes": 1,
+      "lastPlayedAt": "2026-12-19T14:34:18.978Z",
       "firstCompletedAt": "2026-12-14T08:28:53.846Z"
     },
     "binary-5": {
@@ -80,8 +80,8 @@
   "counters": {
     "funfacts": 13,
     "videos": 5,
-    "answers": 92,
-    "correct": 89
+    "answers": 95,
+    "correct": 92
   },
   "sessions": [
     {
@@ -181,6 +181,17 @@
       "mistakes": 0,
       "xp": 125,
       "durationSec": 321,
+      "firstTime": false
+    },
+    {
+      "date": "2026-12-19T14:34:18.978Z",
+      "chapter": "binary",
+      "lesson": "binary-4",
+      "title": "Binary Detective",
+      "stars": 2,
+      "mistakes": 1,
+      "xp": 105,
+      "durationSec": 187,
       "firstTime": false
     }
   ],
@@ -1288,6 +1299,42 @@
       "xp": 10,
       "detail": {
         "typed": 18
+      }
+    },
+    {
+      "t": "2026-12-19T14:33:41.011Z",
+      "lesson": "binary-4",
+      "ex": 9,
+      "type": "choice",
+      "correct": true,
+      "tries": 2,
+      "xp": 5,
+      "detail": {
+        "picked": "1001"
+      }
+    },
+    {
+      "t": "2026-12-19T14:34:00.094Z",
+      "lesson": "binary-4",
+      "ex": 10,
+      "type": "bits",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "made": "101010"
+      }
+    },
+    {
+      "t": "2026-12-19T14:34:16.345Z",
+      "lesson": "binary-4",
+      "ex": 11,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 25
       }
     }
   ]
