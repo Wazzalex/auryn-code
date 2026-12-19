@@ -2,10 +2,10 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:07:32.879Z",
-  "xp": 802,
-  "combo": 20,
-  "bestCombo": 21,
+  "updatedAt": "2026-12-19T14:08:29.295Z",
+  "xp": 832,
+  "combo": 23,
+  "bestCombo": 23,
   "streak": {
     "current": 1,
     "best": 1,
@@ -80,8 +80,8 @@
   "counters": {
     "funfacts": 9,
     "videos": 3,
-    "answers": 65,
-    "correct": 62
+    "answers": 68,
+    "correct": 65
   },
   "sessions": [
     {
@@ -931,6 +931,42 @@
       "xp": 10,
       "detail": {
         "picked": "1"
+      }
+    },
+    {
+      "t": "2026-12-19T14:07:57.877Z",
+      "lesson": "binary-1",
+      "ex": 6,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "0"
+      }
+    },
+    {
+      "t": "2026-12-19T14:08:12.294Z",
+      "lesson": "binary-1",
+      "ex": 7,
+      "type": "number",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "typed": 3
+      }
+    },
+    {
+      "t": "2026-12-19T14:08:29.294Z",
+      "lesson": "binary-1",
+      "ex": 8,
+      "type": "choice",
+      "correct": true,
+      "tries": 1,
+      "xp": 10,
+      "detail": {
+        "picked": "Because their switches are only ON or OFF"
       }
     }
   ]
