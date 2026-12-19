@@ -13,6 +13,12 @@ export const BADGES = [
   { id: "byte-master", emoji: "📦", name: "Byte Master", desc: "Finish the lesson Bytes." },
   { id: "detective", emoji: "🕵️", name: "Detective", desc: "Finish the lesson Binary Detective." },
   { id: "binary-champion", emoji: "🏆", name: "Binary Champion", desc: "Finish Chapter 1: Binary." },
+  { id: "letter-coder", emoji: "🔤", name: "Letter Coder", desc: "Finish the lesson Letters are Numbers." },
+  { id: "ascii-expert", emoji: "💻", name: "ASCII Expert", desc: "Finish the lesson The Computer's Alphabet." },
+  { id: "byte-writer", emoji: "✍️", name: "Byte Writer", desc: "Finish the lesson Letters in Binary." },
+  { id: "caesar-spy", emoji: "🏛️", name: "Caesar's Spy", desc: "Finish the lesson Caesar's Secret." },
+  { id: "code-breaker", emoji: "🔐", name: "Code Breaker", desc: "Finish Chapter 2: Secret Codes." },
+  { id: "super-spy", emoji: "🕶️", name: "Super Spy", desc: "Score 10 or more in Code Breaker." },
   { id: "perfect", emoji: "💎", name: "Perfect!", desc: "Finish a lesson with no mistakes." },
   { id: "combo-10", emoji: "⚡", name: "Combo x10", desc: "10 right answers in a row." },
   { id: "speedy", emoji: "🏎️", name: "Speedy", desc: "Score 10 or more in Binary Blitz." },
@@ -28,8 +34,12 @@ const LESSON_BADGES = {
   "binary-2": "counter",
   "binary-3": "byte-master",
   "binary-4": "detective",
+  "letters-1": "letter-coder",
+  "letters-2": "ascii-expert",
+  "letters-3": "byte-writer",
+  "letters-4": "caesar-spy",
 };
-const CHAPTER_BADGES = { binary: "binary-champion" };
+const CHAPTER_BADGES = { binary: "binary-champion", letters: "code-breaker" };
 
 function today() {
   const d = new Date();
@@ -154,6 +164,7 @@ function checkGeneralBadges(newly) {
   if (progress.streak.best >= 7) award("streak-7", newly);
   if (levelInfo().level >= 5) award("level-5", newly);
   if ((progress.games["binary-blitz"]?.best || 0) >= 10) award("speedy", newly);
+  if ((progress.games["code-breaker"]?.best || 0) >= 10) award("super-spy", newly);
 }
 
 // ── Events

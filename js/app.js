@@ -5,8 +5,10 @@ import * as GH from "./github-sync.js";
 import { bulbRow } from "./bulbs.js";
 import { play, confetti, soundOn, toggleSound } from "./fx.js";
 import { binaryBlitz } from "./games/binary-blitz.js";
+import { codeBreaker } from "./games/code-breaker.js";
+import { codeTable, codeLines } from "./codes.js";
 
-const GAMES = { "binary-blitz": binaryBlitz };
+const GAMES = { "binary-blitz": binaryBlitz, "code-breaker": codeBreaker };
 const app = document.getElementById("app");
 const topbar = document.getElementById("topbar");
 let cleanup = null; // stops timers when leaving a screen
@@ -236,6 +238,13 @@ function renderLesson(lessonId) {
   show();
 }
 
+// Optional pictures under a question: bulbs, lines of code, a letter table.
+function addVisuals(card, ex) {
+  if (ex.bits) card.appendChild(bulbRow({ bits: ex.bits, showLabels: ex.showLabels ?? true }).el);
+  if (ex.code) card.appendChild(codeLines(ex.code));
+  if (ex.table) card.appendChild(codeTable({ table: ex.table, shift: ex.shift }));
+}
+
 // Each exercise type has a renderer.
 const RENDERERS = {
   lesson(ex, { stage, setMain, next }) {
@@ -244,11 +253,9 @@ const RENDERERS = {
         <div class="bot-say"><span class="bot">🤖</span><h2>${ex.title}</h2></div>
         <div class="text">${ex.text}</div>
       </div>`));
-    if (ex.bits) {
-      const card = stage.querySelector(".card");
-      card.appendChild(bulbRow({ bits: ex.bits, showLabels: ex.showLabels ?? true }).el);
-      if (ex.caption) card.appendChild(h(`<p class="caption muted">${ex.caption}</p>`));
-    }
+    const card = stage.querySelector(".card");
+    addVisuals(card, ex);
+    if (ex.caption) card.appendChild(h(`<p class="caption muted">${ex.caption}</p>`));
     setMain("Got it!", true, next);
   },
 
@@ -285,7 +292,7 @@ const RENDERERS = {
 
   choice(ex, { stage, setMain, answer, showFeedback, hideFeedback }) {
     const card = h(`<div class="card ex ex-choice"><h2 class="q">${ex.question}</h2></div>`);
-    if (ex.bits) card.appendChild(bulbRow({ bits: ex.bits, showLabels: ex.showLabels ?? true }).el);
+    addVisuals(card, ex);
     const order = ex.shuffle === false ? ex.options.map((_, i) => i) : shuffle(ex.options.map((_, i) => i));
     const opts = h(`<div class="options ${ex.options.length > 3 ? "grid" : ""}"></div>`);
     let chosen = null;
@@ -330,7 +337,7 @@ const RENDERERS = {
 
   number(ex, { stage, setMain, answer, showFeedback, hideFeedback }) {
     const card = h(`<div class="card ex ex-number"><h2 class="q">${ex.question}</h2></div>`);
-    if (ex.bits) card.appendChild(bulbRow({ bits: ex.bits, showLabels: ex.showLabels ?? true }).el);
+    addVisuals(card, ex);
     const form = h(`
       <form class="number-form" autocomplete="off">
         <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="?" aria-label="Your answer">
@@ -373,6 +380,51 @@ const RENDERERS = {
       input.classList.add("right");
       input.disabled = true;
       card.querySelector(".numpad")?.remove();
+    }
+  },
+
+  // Type a word or a letter. Spaces and small/big letters don't matter.
+  text(ex, { stage, setMain, answer, showFeedback, hideFeedback }) {
+    const card = h(`<div class="card ex ex-text"><h2 class="q">${ex.question}</h2></div>`);
+    addVisuals(card, ex);
+    const norm = (v) => String(v).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const form = h(`
+      <form class="number-form text-form" autocomplete="off">
+        <input type="text" autocapitalize="characters" autocorrect="off" spellcheck="false"
+          maxlength="${Math.max(12, ex.answer.length + 6)}" placeholder="?" aria-label="Your answer">
+      </form>`);
+    const input = form.querySelector("input");
+    card.appendChild(form);
+    stage.append(card);
+    let tries = 0;
+    input.addEventListener("input", () => {
+      input.value = input.value.toUpperCase();
+      hideFeedback();
+      input.classList.remove("wrong");
+      setMain("Check", norm(input.value) !== "", check);
+    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); if (norm(input.value)) check(); });
+    setMain("Check", false);
+    setTimeout(() => { if (matchMedia("(pointer: fine)").matches) input.focus(); }, 50);
+
+    function check() {
+      if (input.disabled) return;
+      tries += 1;
+      const typed = norm(input.value);
+      const correct = typed === norm(ex.answer);
+      const done = answer(correct, tries, { typed });
+      if (correct) { input.classList.add("right"); input.disabled = true; return; }
+      input.classList.add("wrong");
+      if (!done) {
+        showFeedback("try", pick(ENCOURAGE), ex.hint || (ex.table ? "Use the table to find each letter, one by one." : "Try again, one letter at a time!"));
+        setMain("Check", false);
+        input.select();
+        return;
+      }
+      input.value = ex.answer;
+      input.classList.remove("wrong");
+      input.classList.add("right");
+      input.disabled = true;
     }
   },
 
@@ -433,7 +485,7 @@ const RENDERERS = {
       const res = S.recordAnswer({ lessonId: lesson.id, index: run.index, type: "game", correct: true, tries: 1, xp, detail: { game: ex.game, score } });
       GH.markUnsaved();
       renderTopbar();
-      showFeedback("good", score >= 10 ? "Lightning fast! ⚡" : "Well played!", "Every number you made was binary practice.", xp);
+      showFeedback("good", score >= 10 ? "Lightning fast! ⚡" : "Well played!", ex.doneText || "Every number you made was binary practice.", xp);
       announceBadges([...r.newBadges, ...res.newBadges]);
       announceLevel(res.levelUp);
       setMain("Continue", true, next);
