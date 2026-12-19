@@ -2,8 +2,8 @@
   "version": 1,
   "learner": "Auryn",
   "createdAt": "2026-12-13T19:05:26.470Z",
-  "updatedAt": "2026-12-19T14:08:29.295Z",
-  "xp": 832,
+  "updatedAt": "2026-12-19T14:13:38.606Z",
+  "xp": 867,
   "combo": 23,
   "bestCombo": 23,
   "streak": {
@@ -15,10 +15,10 @@
     "binary-1": {
       "completed": true,
       "bestStars": 3,
-      "plays": 1,
+      "plays": 2,
       "stars": 3,
       "mistakes": 0,
-      "lastPlayedAt": "2026-12-14T07:52:56.470Z",
+      "lastPlayedAt": "2026-12-19T14:13:38.606Z",
       "firstCompletedAt": "2026-12-14T07:52:56.470Z"
     },
     "binary-2": {
@@ -79,7 +79,7 @@
   },
   "counters": {
     "funfacts": 9,
-    "videos": 3,
+    "videos": 4,
     "answers": 68,
     "correct": 65
   },
@@ -149,6 +149,17 @@
       "xp": 85,
       "durationSec": 415,
       "firstTime": true
+    },
+    {
+      "date": "2026-12-19T14:13:38.606Z",
+      "chapter": "binary",
+      "lesson": "binary-1",
+      "title": "On and Off",
+      "stars": 3,
+      "mistakes": 0,
+      "xp": 95,
+      "durationSec": 432,
+      "firstTime": false
     }
   ],
   "log": [
