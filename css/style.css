@@ -397,3 +397,26 @@ body[data-page="lesson"] .app { padding-bottom: 280px; }
   .toast { padding: 8px 14px; min-width: 0; }
   .toast-emoji { font-size: 1.5rem; }
 }
+
+/* ── Chapter 2: letter tables, code lines, text answers ── */
+.code-table { margin: 18px auto 4px; max-width: 620px; }
+.ct-title { margin-bottom: 8px; font-weight: 700; }
+.ct-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; }
+.ct-cell {
+  display: flex; flex-direction: column; align-items: center; padding: 5px 0; border-radius: 8px;
+  background: var(--card2); border: 1px solid var(--line); font-family: var(--mono);
+}
+.ct-cell b { font-size: 1rem; color: var(--text); }
+.ct-cell span { font-size: 0.78rem; color: var(--info); }
+.code-table.caesar .ct-cell span { font-size: 1rem; font-weight: 800; color: var(--bulb); }
+.code-table.caesar .ct-cell span::before { content: "↓"; display: block; font-size: 0.65rem; color: var(--muted); line-height: 1; }
+@media (max-width: 520px) {
+  .ct-grid { grid-template-columns: repeat(7, 1fr); }
+}
+.code-lines {
+  display: inline-flex; flex-direction: column; gap: 6px; margin: 16px auto 4px; padding: 12px 18px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line); font-family: var(--mono); font-size: 1.35rem; letter-spacing: 0.12em; color: var(--bulb);
+}
+.text-form input { width: min(320px, 90%); letter-spacing: 0.15em; text-transform: uppercase; }
+.cb-options { max-width: 360px; margin: 18px auto 0; }
+.cb-letter { justify-content: center; font-family: var(--mono); font-size: 2rem; padding: 14px; }
