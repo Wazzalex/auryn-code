@@ -2,10 +2,11 @@
 // To add a chapter: create content/chapter-0X-name.js (copy chapter 1),
 // import it below, and replace its "coming soon" entry.
 import binary from "./chapter-01-binary.js";
+import letters from "./chapter-02-letters.js";
 
 export const CHAPTERS = [
   binary,
-  { id: "letters", number: 2, title: "Secret Codes", subtitle: "How computers write letters", emoji: "🔐", color: "#22c3a6", comingSoon: true },
+  letters,
   { id: "pixels", number: 3, title: "Pixels & Colors", subtitle: "How computers draw pictures", emoji: "🎨", color: "#ff7a59", comingSoon: true },
   { id: "algorithms", number: 4, title: "Algorithms", subtitle: "Giving instructions step by step", emoji: "🧭", color: "#3fa9ff", comingSoon: true },
   { id: "loops", number: 5, title: "Loops", subtitle: "Repeat, repeat, repeat", emoji: "🔁", color: "#ffc53d", comingSoon: true },

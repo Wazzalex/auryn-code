@@ -1,7 +1,7 @@
 # Auryn Code 🤖
 
 A small website that teaches Auryn (9) how computers work and how to code, one exercise at a time.
-It starts with binary and will grow, chapter by chapter, up to real code.
+It starts with binary, then secret codes (letters), and will grow, chapter by chapter, up to real code.
 
 - **One exercise per screen.** Auryn answers, the site checks it, explains, then moves on.
 - **Two tries.** A wrong first answer gives a hint. A second wrong answer shows the right answer and the explanation.
@@ -58,7 +58,12 @@ Exercise types:
 | `bits` | tap light bulbs to build a binary number | `question`, `size`, `target`, `explain`, `showLabels` |
 | `funfact` | a fun fact card | `text` |
 | `video` | an embedded YouTube video | `title`, `youtubeId`, `channel`, `intro` |
-| `game` | a mini-game | `game` (`binary-blitz`), `seconds`, `size` |
+| `text` | type a word or a letter (spaces and case don't matter) | `question`, `answer`, `explain`, optional `bits`, `code`, `table`, `hint` |
+| `game` | a mini-game | `game` (`binary-blitz`, `code-breaker`), `seconds`, `size`, optional `doneText` |
+
+`lesson`, `choice`, `number` and `text` can also show:
+- `code`: lines in a code font, for example `["01001000", "01001001"]` (one byte per line);
+- `table`: a letter table: `"az"` (A = 1 … Z = 26), `"ascii"` (A = 65 … Z = 90) or `"caesar"` with `shift` (each letter and the letter it becomes).
 
 Write for a 9-year-old who is still learning English: short sentences, simple words, always an `explain`.
 Only use YouTube videos that have been checked to exist and suit a child.
